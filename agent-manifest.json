@@ -1,0 +1,24 @@
+{
+  "brand": "Agent Atlas — License Peer",
+  "description": "Peer license network for the Agent Atlas demo. Publishes one network: license_network.",
+  "llm_router": {
+    "default": {
+      "model": "caller's router (inherited)",
+      "note": "A peer network never selects the router and never receives a visitor key. It runs with the caller site's active router and limits.",
+      "provider": "caller-inherited"
+    }
+  },
+  "networks": [
+    {
+      "description": "Answers software-license questions from its own published data.",
+      "front_man": "license_guide",
+      "hocon": "license.network.json",
+      "name": "license_network"
+    }
+  ],
+  "peer_policy": {
+    "consent": "required",
+    "note": "This site is a peer. It is contacted only after the visitor approves, and its agents run in the caller's browser."
+  },
+  "spec": "Worldwide Agentic Web MVP Profile 0.3 (18 Nov 2026, Cognizant AI Lab)"
+}

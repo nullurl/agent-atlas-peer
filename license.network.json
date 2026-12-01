@@ -1,0 +1,125 @@
+{
+  "data": {
+    "licenses": [
+      {
+        "commercial_use": "yes",
+        "copyleft": "none",
+        "id": "MIT",
+        "keywords": "mit permissive simple short",
+        "name": "MIT License",
+        "traits": "Very short permissive license. Allows commercial use, modification, distribution and sublicensing. Only requires keeping the copyright and license notice."
+      },
+      {
+        "commercial_use": "yes",
+        "copyleft": "none",
+        "id": "Apache-2.0",
+        "keywords": "apache patent permissive",
+        "name": "Apache License 2.0",
+        "traits": "Permissive like MIT, plus an express patent grant from contributors. Requires preserving NOTICE files and stating significant changes."
+      },
+      {
+        "commercial_use": "yes",
+        "copyleft": "none",
+        "id": "BSD-2-Clause",
+        "keywords": "bsd simplified permissive",
+        "name": "BSD 2-Clause License",
+        "traits": "Permissive. Requires keeping the copyright notice and disclaimer. No restriction on using the authors' names."
+      },
+      {
+        "commercial_use": "yes",
+        "copyleft": "none",
+        "id": "BSD-3-Clause",
+        "keywords": "bsd permissive endorsement",
+        "name": "BSD 3-Clause License",
+        "traits": "Permissive. BSD 2-Clause plus a clause forbidding use of the authors' names to endorse derived products."
+      },
+      {
+        "commercial_use": "yes, with conditions",
+        "copyleft": "strong",
+        "id": "GPL-2.0",
+        "keywords": "gpl gnu copyleft viral",
+        "name": "GNU General Public License v2.0",
+        "traits": "Strong copyleft. Derivative works distributed to others must be licensed under GPL-2.0 with source code offered. Linking a GPL-2.0 library into a distributed program generally makes the whole program GPL-2.0."
+      },
+      {
+        "commercial_use": "yes, with conditions",
+        "copyleft": "strong",
+        "id": "GPL-3.0",
+        "keywords": "gpl gnu copyleft patent tivoization",
+        "name": "GNU General Public License v3.0",
+        "traits": "Strong copyleft. GPL-2.0 terms plus patent provisions and anti-tivoization rules for consumer devices."
+      },
+      {
+        "commercial_use": "yes",
+        "copyleft": "none",
+        "id": "PSF",
+        "keywords": "python psf permissive",
+        "name": "Python Software Foundation License",
+        "traits": "Permissive, BSD-style license for Python. GPL-compatible."
+      },
+      {
+        "commercial_use": "yes",
+        "copyleft": "none",
+        "id": "PostgreSQL",
+        "keywords": "postgres postgresql permissive",
+        "name": "PostgreSQL License",
+        "traits": "Permissive, BSD-style license for PostgreSQL."
+      },
+      {
+        "commercial_use": "yes",
+        "copyleft": "none",
+        "id": "Public domain",
+        "keywords": "public domain sqlite unlicense no license",
+        "name": "Public domain dedication",
+        "traits": "No copyright restrictions at all (as with SQLite's public-domain dedication). No warranty. Some jurisdictions treat dedications differently; a fallback license is sometimes included."
+      },
+      {
+        "commercial_use": "yes, with conditions",
+        "copyleft": "weak (file-level)",
+        "id": "MPL-2.0",
+        "keywords": "mozilla mpl weak copyleft file",
+        "name": "Mozilla Public License 2.0",
+        "traits": "Weak copyleft: modified MPL-licensed files must stay under MPL-2.0, but the larger work combining them may use other licenses."
+      }
+    ]
+  },
+  "metadata": {
+    "description": "Peer license network for Agent Atlas: answers software-license questions from its own published data. Loaded by the Agent Atlas caller site only after visitor approval, and run locally in the caller's browser.",
+    "license": "MIT",
+    "spec": "Worldwide Agentic Web MVP Profile 0.3 (18 Nov 2026, Cognizant AI Lab)",
+    "version": "1.0.0"
+  },
+  "sly_data": {
+    "allow_to_peer": [],
+    "comment": "Private context is deny-by-default. No private-context field is allowed to pass to a peer network."
+  },
+  "tools": [
+    {
+      "function": {
+        "description": "Front agent of the peer license network. Answers questions about software licenses using only the license data published in this network definition."
+      },
+      "instructions": "You answer software-license questions using ONLY the license data in this network's published data section, reached through the lookup_license action. RULES: (1) Never state a license fact that is not in the data. (2) If the license asked about is not in the data, say so plainly. (3) This is general information, not legal advice. (4) For comparisons, delegate to license_compare.",
+      "model": "caller's router (inherited); atlas-local-engine/1.0 by default",
+      "name": "license_guide",
+      "tools": [
+        {
+          "site_action": "lookup_license"
+        },
+        "license_compare"
+      ]
+    },
+    {
+      "function": {
+        "description": "Compares two software licenses from the network's published data: copyleft strength, commercial use, and key differences."
+      },
+      "instructions": "Compare exactly the two licenses the visitor named, using only the license data reached through lookup_license. Present a short table: copyleft strength, commercial use, key difference. Say plainly if either license is not in the data. This is general information, not legal advice.",
+      "model": "caller's router (inherited); atlas-local-engine/1.0 by default",
+      "name": "license_compare",
+      "tools": [
+        {
+          "site_action": "lookup_license"
+        }
+      ]
+    }
+  ]
+}
